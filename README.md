@@ -15,11 +15,12 @@ Los resultados se actualizan automáticamente y se validan los datos ingresados.
 
 ## Funcionalidades implementadas
 - Configuración de porcentajes (tareas, parcial, final) con validación de suma igual a 100 %.
+- Configuración dinámica del porcentaje mínimo de aprobación (valor inicial: 60 %), con validación entre 0 y 100 y actualización        automática del estado académico.
 - Registro, edición y eliminación de tareas (cantidad ilimitada).
 - Rendimiento individual y general de las tareas.
 - Registro del examen parcial y del examen final.
 - Cálculo automático de rendimientos, puntajes ponderados y calificación final (0 a 100).
-- Estado académico: Aprobado (≥ 60), No aprobado, o Datos incompletos o inválidos.
+- Estado académico: Aprobado, No aprobado, o Datos incompletos o inválidos, según el porcentaje mínimo de aprobación configurado.
 - Validaciones con mensajes de error descriptivos.
 - Restablecimiento de datos con confirmación.
 - Diseño adaptable a distintos dispositivos.
