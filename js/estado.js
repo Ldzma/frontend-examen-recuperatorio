@@ -6,6 +6,7 @@ const PESOS_INICIALES = { tareas: "", parcial: "", final: "" }; // solo valores 
 function crearEstadoInicial() {
   return {
     pesos: { ...PESOS_INICIALES },
+    minimo: "60",             // valor inicial editable
     tareas: [],              // { id, nombre, max, obtenido }
     parcial: { max: "", obtenido: "" },
     final: { max: "", obtenido: "" },

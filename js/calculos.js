@@ -1,6 +1,5 @@
 // Funciones matemáticas puras: no tocan el DOM ni el estado global.
 
-const NOTA_MINIMA = 60;
 
 // Convierte un valor de input a número. Devuelve null si está vacío o no es válido.
 function aNumero(valor) {
@@ -35,6 +34,7 @@ function formatear(n) {
 function calcularTodo(est) {
   const erroresPesos = validarPesos(est.pesos);
   const pesosValidos = erroresPesos.length === 0;
+  const erroresMinimo = validarMinimo(est.minimo);
 
   // --- Tareas ---
   const erroresTareas = est.tareas.length === 0
@@ -69,7 +69,7 @@ function calcularTodo(est) {
   }
 
   // --- Calificación final ---
-  const errores = [...erroresPesos, ...tareas.errores, ...parcial.errores, ...final.errores];
+  const errores = [...erroresPesos, ...erroresMinimo, ...tareas.errores, ...parcial.errores, ...final.errores];
   const hayTodo = tareas.ponderado !== null && parcial.ponderado !== null && final.ponderado !== null;
   const total = (errores.length === 0 && hayTodo)
     ? tareas.ponderado + parcial.ponderado + final.ponderado
@@ -77,10 +77,10 @@ function calcularTodo(est) {
 
   let estado = "incompleto";
   if (total !== null) {
-    estado = redondear(total) >= NOTA_MINIMA ? "aprobado" : "no-aprobado";
+    estado = redondear(total) >= aNumero(est.minimo) ? "aprobado" : "no-aprobado";
   }
 
-  return { erroresPesos, tareas, parcial, final, total, estado, errores };
+    return { erroresPesos, erroresMinimo, tareas, parcial, final, total, estado, errores };
 }
 
 function calcularExamen(examen, etiqueta) {

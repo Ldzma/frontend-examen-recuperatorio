@@ -22,6 +22,12 @@ function conectarEventos() {
     });
   });
 
+  // Porcentaje mínimo de aprobación
+  $("minimo-aprobacion").addEventListener("input", (e) => {
+    estado.minimo = e.target.value;
+    actualizar();
+  });
+
   // Exámenes
   ["parcial", "final"].forEach((k) => {
     $(k + "-max").addEventListener("input", (e) => { estado[k].max = e.target.value; actualizar(); });

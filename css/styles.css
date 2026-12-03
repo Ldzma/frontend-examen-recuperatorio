@@ -122,3 +122,4 @@ td.acciones { display: flex; gap: .4rem; }
   .encabezado h1 { font-size: 1.3rem; }
   .tarjeta { padding: .9rem; }
 }
+.campo-minimo { margin-top: 1rem; }

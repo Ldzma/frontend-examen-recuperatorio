@@ -56,3 +56,14 @@ function validarTarea(nombre, maximo, obtenido) {
   }
   return errores.concat(validarPuntajes(maximo, obtenido, "Tarea"));
 }
+
+function validarMinimo(minimo) {
+  const n = aNumero(minimo);
+  if (n === null) {
+    return [{ tipo: "vacio", msg: "El porcentaje mínimo de aprobación es obligatorio." }];
+  }
+  if (n < 0 || n > 100) {
+    return [{ tipo: "invalido", msg: "El porcentaje mínimo de aprobación debe estar entre 0 y 100." }];
+  }
+  return [];
+}
