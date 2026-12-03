@@ -1,7 +1,7 @@
 // Estado de la aplicación y operaciones sobre el array de tareas.
 // Los valores de los inputs se guardan como texto para poder detectar campos vacíos.
 
-const PESOS_INICIALES = { tareas: "30", parcial: "30", final: "40" }; // solo valores iniciales editables
+const PESOS_INICIALES = { tareas: "", parcial: "", final: "" }; // solo valores iniciales editables
 
 function crearEstadoInicial() {
   return {
