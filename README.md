@@ -1,6 +1,6 @@
 # Calculadora de calificaciones
 
-**Estudiante:** NOMBRE Y APELLIDO
+**Estudiante:** ABRAHAN LEDEZMA MENDOZA
 
 ## Descripción
 Aplicación web frontend que calcula la calificación final de un estudiante a partir de una cantidad
@@ -28,8 +28,8 @@ Los resultados se actualizan automáticamente y se validan los datos ingresados.
 No requiere instalar dependencias.
 
 ## Ejecución local
-1. Clonar el repositorio: `git clone https://github.com/USUARIO/frontend-examen-recuperatorio.git`
+1. Clonar el repositorio: `git clone https://github.com/Ldzma/frontend-examen-recuperatorio.git`
 2. Abrir el archivo `index.html` en el navegador.
 
 ## Aplicación publicada
-https://USUARIO.github.io/frontend-examen-recuperatorio/
+https://ldzma.github.io/frontend-examen-recuperatorio/
