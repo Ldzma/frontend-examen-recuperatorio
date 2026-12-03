@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora de calificaciones</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="encabezado">
+    <h1>Calculadora de calificaciones</h1>
+    <p>Configura las ponderaciones, registra las notas y obtén la calificación final.</p>
+  </header>
+
+  <main class="contenedor">
+
+    <!-- SECCIÓN 1: PONDERACIONES -->
+    <section class="tarjeta" id="seccion-pesos">
+      <h2>1. Configuración de ponderaciones</h2>
+      <div class="campos">
+        <label>Tareas (%)
+          <input type="number" id="peso-tareas" min="0" max="100" step="any">
+        </label>
+        <label>Examen parcial (%)
+          <input type="number" id="peso-parcial" min="0" max="100" step="any">
+        </label>
+        <label>Examen final (%)
+          <input type="number" id="peso-final" min="0" max="100" step="any">
+        </label>
+      </div>
+      <p class="linea">Suma de porcentajes: <strong id="suma-pesos"></strong>
+        <span id="estado-pesos" class="insignia"></span></p>
+      <ul id="errores-pesos" class="errores"></ul>
+    </section>
+
+    <!-- SECCIÓN 2: TAREAS -->
+    <section class="tarjeta" id="seccion-tareas">
+      <h2>2. Gestión de tareas</h2>
+      <form id="form-tarea" novalidate>
+        <div class="campos">
+          <label>Nombre de la tarea
+            <input type="text" id="tarea-nombre" placeholder="Ej: Tarea 1">
+          </label>
+          <label>Puntaje máximo
+            <input type="number" id="tarea-max" step="any">
+          </label>
+          <label>Puntaje obtenido
+            <input type="number" id="tarea-obtenido" step="any">
+          </label>
+        </div>
+        <div class="botones">
+          <button type="submit" id="btn-guardar-tarea" class="btn btn-primario">Agregar tarea</button>
+          <button type="button" id="btn-cancelar-edicion" class="btn" hidden>Cancelar edición</button>
+        </div>
+        <ul id="errores-tarea" class="errores"></ul>
+      </form>
+
+      <div class="tabla-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Tarea</th><th>Puntaje máximo</th><th>Puntaje obtenido</th>
+              <th>Rendimiento</th><th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="tabla-tareas"></tbody>
+        </table>
+      </div>
+
+      <dl class="resumen-tareas">
+        <div><dt>Cantidad de tareas</dt><dd id="tareas-cantidad"></dd></div>
+        <div><dt>Puntos posibles</dt><dd id="tareas-total-max"></dd></div>
+        <div><dt>Puntos obtenidos</dt><dd id="tareas-total-obt"></dd></div>
+        <div><dt>Rendimiento general</dt><dd id="tareas-rendimiento"></dd></div>
+      </dl>
+    </section>
+
+    <!-- SECCIÓN 3: EXAMEN PARCIAL -->
+    <section class="tarjeta" id="seccion-parcial">
+      <h2>3. Examen parcial</h2>
+      <div class="campos">
+        <label>Puntaje máximo
+          <input type="number" id="parcial-max" step="any">
+        </label>
+        <label>Puntaje obtenido
+          <input type="number" id="parcial-obtenido" step="any">
+        </label>
+      </div>
+      <dl class="resumen-tareas">
+        <div><dt>Rendimiento</dt><dd id="parcial-rendimiento"></dd></div>
+        <div><dt>Ponderación configurada</dt><dd id="parcial-ponderacion"></dd></div>
+        <div><dt>Puntaje ponderado</dt><dd id="parcial-ponderado"></dd></div>
+      </dl>
+      <ul id="errores-parcial" class="errores"></ul>
+    </section>
+
+    <!-- SECCIÓN 4: EXAMEN FINAL -->
+    <section class="tarjeta" id="seccion-final">
+      <h2>4. Examen final</h2>
+      <div class="campos">
+        <label>Puntaje máximo
+          <input type="number" id="final-max" step="any">
+        </label>
+        <label>Puntaje obtenido
+          <input type="number" id="final-obtenido" step="any">
+        </label>
+      </div>
+      <dl class="resumen-tareas">
+        <div><dt>Rendimiento</dt><dd id="final-rendimiento"></dd></div>
+        <div><dt>Ponderación configurada</dt><dd id="final-ponderacion"></dd></div>
+        <div><dt>Puntaje ponderado</dt><dd id="final-ponderado"></dd></div>
+      </dl>
+      <ul id="errores-final" class="errores"></ul>
+    </section>
+
+    <!-- SECCIÓN 5: RESUMEN -->
+    <section class="tarjeta" id="seccion-resumen">
+      <h2>5. Resumen de calificaciones</h2>
+      <div class="tabla-scroll">
+        <table>
+          <thead>
+            <tr><th>Componente</th><th>Rendimiento</th><th>Ponderación</th><th>Resultado</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Tareas</td><td id="res-tareas-rend"></td><td id="res-tareas-peso"></td><td id="res-tareas-res"></td></tr>
+            <tr><td>Parcial</td><td id="res-parcial-rend"></td><td id="res-parcial-peso"></td><td id="res-parcial-res"></td></tr>
+            <tr><td>Final</td><td id="res-final-rend"></td><td id="res-final-peso"></td><td id="res-final-res"></td></tr>
+          </tbody>
+          <tfoot>
+            <tr><th>Total</th><td></td><th id="res-total-peso"></th><th id="res-total-res"></th></tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <p class="nota-final">Calificación final: <strong id="nota-final"></strong></p>
+      <p class="linea">Estado académico: <span id="estado-final" class="insignia"></span></p>
+      <ul id="errores-resumen" class="errores"></ul>
+
+      <button type="button" id="btn-reiniciar" class="btn btn-peligro">Restablecer datos</button>
+    </section>
+
+  </main>
+
+  <script src="js/calculos.js"></script>
+  <script src="js/validaciones.js"></script>
+  <script src="js/estado.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
